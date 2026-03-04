@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nenasala Koswadiya</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        nav { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; padding: 15px 50px; background: rgba(0,0,0,0.8); z-index: 1000; }
+        .logo { color: orange; font-weight: bold; font-size: 24px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+        .admin-btn { background: orange; padding: 5px 15px; border-radius: 5px; color: black !important; }
+
+        .hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070'); background-size: cover; display: flex; flex-direction: column; justify-content: center; align-items: center; color: orange; text-align: center; }
+        
+        .search-section { padding: 50px; text-align: center; background: #f4f4f4; }
+        .search-box { margin-top: 20px; }
+        input { padding: 10px; width: 250px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background: orange; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; }
+        #resultDisplay { margin-top: 20px; padding: 20px; background: white; display: none; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NENASALA</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="admin-btn">Admin Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>WELCOME TO NENASALA KOSWADIYA</h1>
+        <p>Your Gateway to IT Excellence</p>
+    </div>
+
+    <div class="search-section">
+        <h2>Check Your Exam Results</h2>
+        <div class="search-box">
+            <input type="text" id="indexInput" placeholder="Enter Index Number">
+            <button onclick="checkResult()">Check Result</button>
+        </div>
+        <div id="resultDisplay"></div>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzgoV0_gOzX4KndNu92esVANkTltrQgRKCO7SekRuWP_WlDB6OfbNoJT88-5jCeXFo1/exec';
+
+        async function checkResult() {
+            const index = document.getElementById('indexInput').value.trim();
+            const display = document.getElementById('resultDisplay');
+            if(!index) return alert("කරුණාකර Index Number එක ඇතුළත් කරන්න.");
+
+            display.innerHTML = "Searching...";
+            display.style.display = "inline-block";
+
+            try {
+                const response = await fetch(scriptURL);
+                const data = await response.json();
+                const student = data.find(row => row[2].toString() === index);
+
+                if(student) {
+                    display.innerHTML = `
+                        <h3 style="color:green">Result Found!</h3>
+                        <p><b>Name:</b> ${student[1]}</p>
+                        <p><b>Course:</b> ${student[3]}</p>
+                        <p><b>Grade:</b> <span style="color:orange; font-weight:bold">${student[4]}</span></p>
+                    `;
+                } else {
+                    display.innerHTML = "<p style='color:red'>ප්‍රතිඵල හමු නොවීය. කරුණාකර නිවැරදි අංකය ඇතුළත් කරන්න.</p>";
+                }
+            } catch (e) {
+                display.innerHTML = "දත්ත ලබා ගැනීමේ දෝෂයක්!";
+            }
+        }
+    </script>
+</body>
+</html>

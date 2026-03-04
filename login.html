@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Nenasala Koswadiya</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+            url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070');
+            background-size: cover; background-position: center;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 20px; width: 380px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center; color: white;
+        }
+        .login-card h2 { color: orange; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; }
+        .input-box { margin-bottom: 25px; text-align: left; }
+        .input-box input {
+            width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: white; outline: none;
+        }
+        .login-btn {
+            width: 100%; padding: 14px; background: orange; border: none;
+            border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.4s;
+        }
+        .login-btn:hover { background: white; color: black; }
+        .back-link { display: inline-block; margin-top: 25px; color: #bbb; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: orange; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Admin Access</h2>
+        <form id="loginForm">
+            <div class="input-box">
+                <input type="text" id="user" placeholder="Username" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="pass" placeholder="Password" required>
+            </div>
+            <button type="submit" class="login-btn">LOGIN</button>
+        </form>
+        <a href="index.html" class="back-link">← Return to Home</a>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+
+            // පරීක්ෂා කිරීම: Username: admin | Password: nenasala123
+            if(u === "admin" && p === "nenasala123") {
+                // සාර්ථක නම් Session එකක් ලෙස සලකා Dashboard එකට යොමු කරයි
+                alert("සාර්ථකයි! දැන් Dashboard එකට යොමු කෙරේ.");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("වැරදි දත්ත ඇතුළත් කළා!");
+            }
+        });
+    </script>
+</body>
+</html>
